@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a dusk fishing day</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="game" width="960" height="640" aria-label="Lantern Tide fishing game: hold Space or the mouse to cast, tap when the bobber plunges to hook, then hold and release to reel without snapping the line"></canvas>
+    <div id="hud">
+      <div class="hud-left">
+        <span id="hud-coins" class="pill">🪙 40</span>
+        <span id="hud-clock" class="pill">🌆 17:40 · Dusk</span>
+        <span id="hud-goal" class="pill">Day goal: 0 / 300 🪙</span>
+      </div>
+      <div id="hud-msg" role="status" aria-live="polite">Hold <b>Space</b> to charge your cast…</div>
+    </div>
+    <div id="power-wrap" class="hidden"><div id="power-label">CAST POWER</div><div id="power-bar"><div id="power-fill"></div><div class="zone" style="left:62%;width:38%"></div></div><div id="power-hint">far water = rarer fish</div></div>
+    <div id="tension-wrap" class="hidden">
+      <div id="tension-label">LINE TENSION — reel in the green, ease off on a surge!</div>
+      <div id="tension-bar"><div class="sweet"></div><div id="tension-fill"></div></div>
+      <div id="distance-row"><span>🎣 fish distance</span><div id="distance-bar"><div id="distance-fill"></div></div><span id="fish-state"></span></div>
+    </div>
+    <div id="catch-card" class="hidden"></div>
+    <div id="title-card">
+      <h1>🏮 Lantern Tide</h1>
+      <p>A dusk fishing day on three waters. Read the bobber — a nibble is a lie,
+         a plunge is the truth — then work the tension: reel in the green,
+         give line when the fish surges, and never let it go slack.</p>
+      <p class="keys"><b>Hold Space / mouse</b> cast &amp; reel · <b>tap</b> to hook ·
+         <b>1 2 3</b> spots · <b>B</b> bait · <b>M</b> mute</p>
+      <button id="start-btn">🎣 Start fishing</button>
+    </div>
+  </main>
+  <aside id="side">
+    <section>
+      <h2>📍 Fishing spot <span class="dim">(1·2·3)</span></h2>
+      <div id="spots"></div>
+    </section>
+    <section>
+      <h2>🪱 Bait <span class="dim">(B)</span></h2>
+      <div id="baits"></div>
+    </section>
+    <section id="log-section">
+      <h2>📒 Catch log — what the day was worth</h2>
+      <div id="log-summary"></div>
+      <ul id="log"></ul>
+    </section>
+    <section>
+      <h2>🛒 Tackle shop</h2>
+      <div id="shop"></div>
+    </section>
+    <footer>Spots &amp; hours change the fish. Far casts, glow bait and dusk/night
+      water pull rarer species. Sell value is paid on the catch.</footer>
+  </aside>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
